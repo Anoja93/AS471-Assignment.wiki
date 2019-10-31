@@ -81,7 +81,7 @@ Configurations
 
        sudo docker-compose up -d gitlab
 
-       1) Go to the following link and do the configurations as mention in this page
+       1) Go to the following link and do the configurations under Gitlab as mention in this page
 
              https://laradock.io/documentation/#use-gitlab
            
