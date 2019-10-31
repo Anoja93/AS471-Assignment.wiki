@@ -1,0 +1,79 @@
+Welcome to the AS471-Assignment wiki!
+S/14/511
+K.M.A.M.Kuruppu
+
+
+Configurations
+
+1.Create aws ubuntu ec2 instance.
+2.Use PuTTYgen and PuTTY to create SSH private key and access ec2 instance via private key. (Windows machines)
+3.After login to the machine upadate cloud instance and install docker
+        sudo apt update
+        sudo snap install docker
+
+4. Clone Laradock inside your PHP project (Laradock is a full PHP development environment based on Docker)
+        git clone https://github/Laradock/laradock.git
+
+5. Enter the laradock folder and rename env-example to .env
+
+6. Go back to the root folder and type the command to install php and enable mbstring for php.ini configurations
+        sudo apt install curl php-cli php-mbstring git unzip php7.2-xml
+ 
+        sudo fallocate -l 2G /swapfile
+        sudo chmod 600 /swapfile
+        sudo mkswap /swapfile
+        sudo swapon /swapfile
+
+7. Install Laravel depency managing tool (Composer)
+        sudo apt-get install composer
+
+8. Via Composer Create-Project
+        composer create-project --prefer-dist laravel/laravel myproject
+
+9. Enter to the laradock folder and do these edits in .env file
+
+        APP_CODE_PATH_HOST=../myproject
+
+        COMPOSE_PROJECT_NAME=myproject
+
+        ####MYSQL####
+        MYSQL_VERSION=5.7
+        MYSQL_DATABASE=myproject
+        MYSQL_USER=user
+        MYSQL_PASSWORD=user123
+        MYSQL_PORT=3306
+        MYSQL_ROOT_PASSWORD=admin123
+        MYSQL_ENTRYPOINT_INTB=./mysql/docker-entrypoint-intb.d
+
+10. Do the changes for docker-compose.yml file 
+        ####MySQL######
+            
+            volumes:
+             -${DATA_PATH_HOST}/mysql:/var/lib/mysql 
+                  to
+             -${DATA_PATH_HOST}/mysql_myproject:/var/lib/mysql 
+
+11. Enter to the project folder(myproject) and do the following configurations in .env file
+         DB_CONNECTION=mysql
+         DB_HOST=127.0.0.1
+         DB_PORT=3306
+         DB_DATABASE=myproject
+         DB_USERNAME=user
+         DB_PASSWORD=user123
+
+12. Enter to the laradock folder and run the containers 
+         sudo docker-compose up -d nginx mysql phpmyadmin workspace 
+
+13. Edit inbound rules in aws 
+         ADD RULES (HTTP and HTTPS)
+
+14. Re-build the container after doing changes to Dockerfile (optional)
+       sudo docker-compose build --no-cache
+
+
+        
+        
+
+        
+
+
