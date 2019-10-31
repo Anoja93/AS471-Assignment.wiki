@@ -6,7 +6,7 @@ K.M.A.M.Kuruppu
 
 
 
-Configurations
+= ((*Configurations*))
 
 1.Create aws ubuntu ec2 instance. 
 
