@@ -32,7 +32,7 @@ K.M.A.M.Kuruppu
 7. Install Laravel depency managing tool (Composer)
         sudo apt-get install composer
 
-8. Via Composer Create-Project
+8. Via Composer Create-Project (Laravel)
         composer create-project --prefer-dist laravel/laravel myproject
 
 9. Enter to the laradock folder and do these edits in .env file
