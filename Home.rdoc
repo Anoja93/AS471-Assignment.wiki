@@ -5,6 +5,7 @@ S/14/511
 K.M.A.M.Kuruppu
 
 
+
 Configurations
 
 1.Create aws ubuntu ec2 instance. 
