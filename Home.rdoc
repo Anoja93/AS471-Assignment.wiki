@@ -1,12 +1,16 @@
-Welcome to the AS471-Assignment wiki!    
+Welcome to the AS471-Assignment wiki!   
+ 
 S/14/511
+
 K.M.A.M.Kuruppu
 
 
 Configurations
 
-1.Create aws ubuntu ec2 instance.
+1.Create aws ubuntu ec2 instance. 
+
 2.Use PuTTYgen and PuTTY to create SSH private key and access ec2 instance via private key. (Windows machines)
+
 3.After login to the machine upadate cloud instance and install docker
         sudo apt update
         sudo snap install docker
